@@ -10,7 +10,6 @@ This repository contains the Python source code for the two-stage machine learni
 NHAB/
 ├── README.md
 ├── requirements.txt
-├── .gitignore
 ├── ML_Single_mutant/
 │   ├── README.md
 │   ├── FFT.py
