@@ -2,7 +2,7 @@
 
 Source code accompanying the study **"Machine Learning-Guided Combinatorial Engineering of Nitrile Hydratase for Enhanced Acrylamide Tolerance and High-Titer Production"**.
 
-This repository contains the Python source code for the two-stage machine learning workflows used to engineer nitrile hydratase **NHAB** (thermostabilized *Bordetella petrii* DSM 12804 NHase variant A6M/B4M) for enhanced acrylamide tolerance. Experimental datasets, pre-computed ESM zero-shot scores, intermediate feature caches, and trained model checkpoints are intentionally excluded from this code-only repository.
+This repository provides the Python implementation of the two-stage machine learning workflows used to engineer nitrile hydratase **NHAB** (thermostabilized *Bordetella petrii* DSM 12804 NHase variant A6M/B4M) for enhanced acrylamide tolerance.
 
 ## Repository Structure
 
@@ -34,15 +34,15 @@ NHAB/
 - **`aaindex_ESM_pls.py`**: Integrates selected FFT-AAindex descriptors with greedy-selected ESM zero-shot scores in a hybrid PLSR framework.
 - **`prediction.py`**: Applies a trained hybrid PLSR model (e.g., `MONM990101` + selected ESM scores) to predict relative residual activity (RRA) for uncharacterized single-point variants.
 
-See [`ML_Single_mutant/README.md`](ML_Single_mutant/README.md) for detailed input schemas and command-line usage.
+See [`ML_Single_mutant/README.md`](ML_Single_mutant/README.md) for script details and usage.
 
 ### 2. Combinatorial-Mutant Modeling and Virtual Screening (`ML_Combinatorial_mutant/`)
 - **`FFT.py`**: Shared FFT-based AAindex sequence encoder.
 - **`AAindex_model_screening.py`**: Benchmarks 14 scikit-learn regression algorithms with model-specific five-fold cross-validated greedy selection of 1–8 FFT-AAindex descriptors (selecting the three-descriptor Gradient Boosting Regressor using `TANS770107`, `GEIM800111`, and `PALJ810105`).
 - **`AAindex_esm_screening.py`**: Evaluates sequential addition of 1–16 sequence-level ESM zero-shot scores on top of each fixed AAindex subset across all 14 regressors.
-- **`prediction.py`**: Performs memory-efficient batch inference over large combinatorial sequence spaces (global screening and scaffold-focused screening) using a trained model checkpoint.
+- **`prediction.py`**: Performs memory-efficient batch inference over large combinatorial sequence spaces (global screening and scaffold-focused screening) using a trained model.
 
-See [`ML_Combinatorial_mutant/README.md`](ML_Combinatorial_mutant/README.md) for detailed input schemas and execution steps.
+See [`ML_Combinatorial_mutant/README.md`](ML_Combinatorial_mutant/README.md) for script details and usage.
 
 ## Installation
 
@@ -52,7 +52,6 @@ Python 3.9+ is recommended. Install dependencies via:
 pip install -r requirements.txt
 ```
 
-## Notes on Data and Reproduction
+## Modeling Note
 
-- All models are fitted in `log1p`-transformed response space (`y = ln(1 + f)`) and transformed back to the original RRA scale (`expm1`) for evaluation and ranking.
-- Because data directories (`Data_for_input/`, `Data_for_output/`, `prediction/`) are excluded via `.gitignore`, place your formatted input CSV files in each workflow's `Data_for_input/` and `prediction/` folders before running the scripts.
+All regression models are fitted in `log1p`-transformed response space (`y = ln(1 + f)`) and transformed back to the original RRA scale via `expm1` for evaluation and variant ranking.
